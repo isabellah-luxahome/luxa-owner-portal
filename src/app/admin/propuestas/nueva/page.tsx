@@ -267,7 +267,7 @@ export default function NuevaPropuestaPage() {
         <div className="flex items-center gap-3">
           <button
             type="button"
-            onClick={() => { setSelected({}); setForm({ client_name: '', check_in: '', check_out: '' }) }}
+            onClick={() => { setSelected({}); setForm({ client_name: '', check_in: '', check_out: '', adults: '', children: '' }) }}
             className="px-4 py-2 rounded-lg border border-stone-700 text-sm hover:bg-stone-800 transition"
           >
             Limpiar

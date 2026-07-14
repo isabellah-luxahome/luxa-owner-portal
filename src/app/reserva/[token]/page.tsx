@@ -37,9 +37,9 @@ export default async function ReservaPage({ params }: { params: Promise<{ token:
   if (!booking) notFound()
 
   const [{ data: apt }, { data: photos }, { data: payments }] = await Promise.all([
-    supabase.from('apartments').select('*, guest_guide').eq('id', booking.apartment_id).single() as Promise<{ data: Apartment | null }>,
+    supabase.from('apartments').select('*, guest_guide').eq('id', booking.apartment_id).single() as unknown as Promise<{ data: Apartment | null }>,
     supabase.from('apartment_photos').select('*').eq('apartment_id', booking.apartment_id).order('display_order'),
-    supabase.from('booking_payments').select('*').eq('booking_id', booking.id).order('display_order') as Promise<{ data: BookingPayment[] | null }>,
+    supabase.from('booking_payments').select('*').eq('booking_id', booking.id).order('display_order') as unknown as Promise<{ data: BookingPayment[] | null }>,
   ])
 
   if (!apt) notFound()
